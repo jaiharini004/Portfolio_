@@ -1,0 +1,1791 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jai Harini K S — Software Developer &amp; AI Engineer Portfolio</title>
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'monospace'],
+          },
+          colors: {
+            slateDeep: '#0F172A',
+            slateSurface: '#18243E',
+            slateCard: '#1E293B',
+            slateBorder: '#334155',
+            electric: '#3B82F6',
+            electricHover: '#2563EB',
+            skyAccent: '#60A5FA',
+            iceAccent: '#93C5FD',
+            mutedText: '#CBD5E1',
+            lightText: '#F8FAFC',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      background: radial-gradient(circle at 18% 12%, #1B2A4A 0%, #0F172A 55%, #0B1120 100%);
+      background-attachment: fixed;
+      color: #F8FAFC;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      overflow-x: hidden;
+    }
+
+    ::-webkit-scrollbar {
+      width: 7px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0F172A;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #334155;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #3B82F6;
+    }
+
+    /* Fullscreen Interactive Constellation Network Canvas */
+    #network-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    /* Section Title Underline Accent */
+    .section-heading {
+      position: relative;
+      display: inline-block;
+      padding-bottom: 0.75rem;
+    }
+    .section-heading::after {
+      content: '';
+      position: absolute;
+      left: 50%;
+      bottom: 0;
+      transform: translateX(-50%);
+      width: 56px;
+      height: 3.5px;
+      border-radius: 9999px;
+      background-color: #60A5FA;
+    }
+
+    /* Lighter Slate-Navy Glass Card with Cursor Spotlight */
+    .glass-card {
+      position: relative;
+      overflow: hidden;
+      background: rgba(30, 41, 59, 0.72);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(71, 85, 105, 0.65);
+      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease, background-color 0.22s ease;
+    }
+    .glass-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(
+        420px circle at var(--mouse-x, -500px) var(--mouse-y, -500px),
+        rgba(96, 165, 250, 0.14),
+        transparent 65%
+      );
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.25s ease;
+    }
+    .glass-card:hover::before {
+      opacity: 1;
+    }
+    .glass-card:hover {
+      border-color: rgba(96, 165, 250, 0.75);
+      box-shadow: 0 14px 34px -8px rgba(59, 130, 246, 0.22);
+      background: rgba(36, 50, 74, 0.85);
+      transform: translateY(-2px);
+    }
+
+    /* Active Navigation Underline */
+    .nav-link {
+      position: relative;
+      padding-bottom: 4px;
+    }
+    .nav-link.active {
+      color: #93C5FD;
+    }
+    .nav-link.active::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -2px;
+      height: 2px;
+      background-color: #60A5FA;
+      border-radius: 2px;
+    }
+
+    /* Timeline Node Dot */
+    .timeline-line {
+      position: relative;
+      padding-left: 2rem;
+    }
+    .timeline-line::before {
+      content: '';
+      position: absolute;
+      left: 6px;
+      top: 10px;
+      bottom: 10px;
+      width: 2px;
+      background: linear-gradient(180deg, #60A5FA 0%, rgba(96, 165, 250, 0.25) 100%);
+    }
+    .timeline-item {
+      position: relative;
+    }
+    .timeline-item::before {
+      content: '';
+      position: absolute;
+      left: -2rem;
+      top: 1.5rem;
+      width: 14px;
+      height: 14px;
+      border-radius: 9999px;
+      background-color: #60A5FA;
+      border: 3px solid #0F172A;
+      box-shadow: 0 0 0 2px rgba(96, 165, 250, 0.5);
+    }
+
+    /* Skill Pill */
+    .skill-pill {
+      background: rgba(30, 41, 59, 0.82);
+      border: 1px solid #334155;
+      transition: all 0.18s ease;
+    }
+    .skill-pill:hover {
+      border-color: #60A5FA;
+      background: rgba(39, 53, 77, 0.95);
+      color: #FFFFFF;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 18px rgba(96, 165, 250, 0.22);
+    }
+    .skill-pill.selected {
+      background: #2563EB;
+      border-color: #93C5FD;
+      color: #FFFFFF;
+      box-shadow: 0 0 20px rgba(59, 130, 246, 0.4);
+    }
+
+    /* =========================================================================
+       COMPACT, ZERO-OVERFLOW PRINT / PDF STYLESHEET
+       ========================================================================= */
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 10mm 12mm;
+      }
+
+      #network-canvas,
+      #copy-toast,
+      #project-modal,
+      .no-print {
+        display: none !important;
+      }
+
+      html,
+      body {
+        height: auto !important;
+        min-height: 0 !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        background: #FFFFFF !important;
+        background-image: none !important;
+        color: #0F172A !important;
+        font-size: 9pt !important;
+        line-height: 1.38 !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+
+      main {
+        max-width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+
+      section {
+        padding: 0.48rem 0 !important;
+        margin: 0 !important;
+        min-height: 0 !important;
+        height: auto !important;
+        page-break-inside: auto !important;
+        break-inside: auto !important;
+      }
+
+      section > div {
+        max-width: 100% !important;
+        padding-left: 0 !important;
+        padding-right: 0 !important;
+      }
+
+      /* Hero Masthead */
+      #home {
+        text-align: left !important;
+        padding-top: 0 !important;
+        padding-bottom: 0.6rem !important;
+        border-bottom: 1.5px solid #CBD5E1 !important;
+      }
+
+      #home .max-w-4xl {
+        text-align: left !important;
+      }
+
+      #home p:first-child {
+        margin-bottom: 0.12rem !important;
+        font-size: 8pt !important;
+        color: #1D4ED8 !important;
+      }
+
+      #home h1 {
+        font-size: 19pt !important;
+        line-height: 1.12 !important;
+        color: #0F172A !important;
+        margin: 0 !important;
+      }
+
+      #home > div > p:nth-of-type(2) {
+        margin-top: 0.25rem !important;
+        max-width: 100% !important;
+        font-size: 9.2pt !important;
+        color: #334155 !important;
+      }
+
+      #home .flex.flex-wrap {
+        justify-content: flex-start !important;
+        margin-top: 0.45rem !important;
+        gap: 0.35rem !important;
+      }
+
+      #home .flex.flex-wrap span {
+        background: #F8FAFC !important;
+        border: 1px solid #CBD5E1 !important;
+        color: #0F172A !important;
+        padding: 0.14rem 0.48rem !important;
+        font-size: 7.8pt !important;
+        font-weight: 500 !important;
+        border-radius: 4px !important;
+      }
+
+      /* Section Headings */
+      #about > div,
+      #experience > div > div:first-child,
+      #skills > div > div:first-child,
+      #projects > div > div:first-child,
+      #education > div > div:first-child,
+      #contact > div {
+        text-align: left !important;
+        margin-bottom: 0.4rem !important;
+      }
+
+      .section-heading {
+        display: block !important;
+        text-align: left !important;
+        font-size: 10.75pt !important;
+        font-weight: 700 !important;
+        text-transform: uppercase !important;
+        letter-spacing: 0.04em !important;
+        color: #1E3A8A !important;
+        padding-bottom: 0.2rem !important;
+        border-bottom: 1.25px solid #2563EB !important;
+        margin-bottom: 0.45rem !important;
+      }
+
+      .section-heading::after {
+        display: none !important;
+      }
+
+      #about p {
+        margin-top: 0.32rem !important;
+        font-size: 9pt !important;
+        line-height: 1.42 !important;
+        color: #1E293B !important;
+      }
+
+      /* Compact Cards */
+      .glass-card {
+        background: #FFFFFF !important;
+        backdrop-filter: none !important;
+        border: 1px solid #CBD5E1 !important;
+        border-radius: 5px !important;
+        box-shadow: none !important;
+        transform: none !important;
+        padding: 0.55rem 0.75rem !important;
+        margin-bottom: 0.42rem !important;
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+      }
+
+      .glass-card::before {
+        display: none !important;
+      }
+
+      h1, h2, h3, h4, strong {
+        color: #0F172A !important;
+      }
+
+      p, li, span, a, div {
+        color: #1E293B !important;
+      }
+
+      .text-skyAccent,
+      .text-iceAccent {
+        color: #1D4ED8 !important;
+      }
+
+      /* Experience */
+      #experience .glass-card > div:first-child {
+        display: flex !important;
+        flex-direction: row !important;
+        align-items: flex-start !important;
+        justify-content: space-between !important;
+        padding-bottom: 0.35rem !important;
+        margin-bottom: 0.35rem !important;
+        border-bottom: 1px solid #E2E8F0 !important;
+      }
+
+      #experience .glass-card > div:first-child h3 {
+        font-size: 10.5pt !important;
+      }
+
+      #experience .glass-card > div:first-child p {
+        font-size: 8.75pt !important;
+        margin-top: 0.1rem !important;
+      }
+
+      #experience .glass-card > div:first-child span {
+        background: #F1F5F9 !important;
+        border: 1px solid #CBD5E1 !important;
+        color: #0F172A !important;
+        padding: 0.12rem 0.45rem !important;
+        font-size: 7.75pt !important;
+      }
+
+      #experience .glass-card > div:nth-child(2) {
+        margin-top: 0.3rem !important;
+      }
+
+      #experience .glass-card > div:nth-child(2) > div:first-child {
+        margin-bottom: 0.25rem !important;
+      }
+
+      #exp-list {
+        display: block !important;
+        margin-top: 0.25rem !important;
+      }
+
+      #exp-list li {
+        margin-bottom: 0.22rem !important;
+        font-size: 8.6pt !important;
+        line-height: 1.35 !important;
+      }
+
+      /* Skills Cloud */
+      #skills-cloud {
+        justify-content: flex-start !important;
+        max-width: 100% !important;
+        gap: 0.25rem !important;
+      }
+
+      .skill-pill {
+        background: #F1F5F9 !important;
+        border: 1px solid #CBD5E1 !important;
+        color: #0F172A !important;
+        padding: 0.14rem 0.45rem !important;
+        font-size: 7.8pt !important;
+        border-radius: 3px !important;
+      }
+
+      /* Projects */
+      #projects-grid {
+        display: block !important;
+      }
+
+      #projects-grid article {
+        display: block !important;
+        width: 100% !important;
+        height: auto !important;
+        margin-bottom: 0.45rem !important;
+        padding: 0.5rem 0.75rem !important;
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+      }
+
+      #projects-grid article:last-child {
+        margin-bottom: 0 !important;
+      }
+
+      #projects-grid article h3 {
+        font-size: 9.5pt !important;
+        line-height: 1.25 !important;
+      }
+
+      #projects-grid article p {
+        font-size: 8.25pt !important;
+        line-height: 1.32 !important;
+        margin-top: 0.2rem !important;
+      }
+
+      #projects-grid article > div:first-child > div:first-child {
+        display: flex !important;
+        flex-direction: row !important;
+        align-items: center !important;
+        justify-content: space-between !important;
+        margin-bottom: 0.22rem !important;
+      }
+
+      #projects-grid article span {
+        background: #F1F5F9 !important;
+        border: 1px solid #CBD5E1 !important;
+        color: #0F172A !important;
+        padding: 0.08rem 0.35rem !important;
+        font-size: 7.2pt !important;
+        border-radius: 3px !important;
+      }
+
+      #projects-grid article > div:last-child {
+        margin-top: 0.35rem !important;
+      }
+
+      #projects-grid article > div:last-child > div:first-child {
+        margin-bottom: 0 !important;
+        gap: 0.22rem !important;
+      }
+
+      #projects-grid article ul.print\:block {
+        margin-top: 0.28rem !important;
+        padding-top: 0.25rem !important;
+        font-size: 7.8pt !important;
+        line-height: 1.3 !important;
+      }
+
+      #projects-grid article ul.print\:block li {
+        margin-bottom: 0.12rem !important;
+      }
+
+      /* Education Timeline */
+      .timeline-line {
+        padding-left: 1rem !important;
+      }
+
+      .timeline-line::before {
+        left: 2px !important;
+        background: #94A3B8 !important;
+      }
+
+      .timeline-item {
+        margin-bottom: 0.38rem !important;
+        padding: 0.45rem 0.65rem !important;
+      }
+
+      .timeline-item:last-child {
+        margin-bottom: 0 !important;
+      }
+
+      .timeline-item::before {
+        left: -1rem !important;
+        top: 0.85rem !important;
+        width: 8px !important;
+        height: 8px !important;
+        background: #2563EB !important;
+        border: 1.5px solid #FFFFFF !important;
+        box-shadow: none !important;
+      }
+
+      .timeline-item > div:first-child {
+        display: flex !important;
+        flex-direction: row !important;
+        align-items: center !important;
+        justify-content: space-between !important;
+      }
+
+      .timeline-item h3 {
+        font-size: 9.5pt !important;
+        margin-top: 0.12rem !important;
+      }
+
+      .timeline-item p {
+        font-size: 8.4pt !important;
+        margin-top: 0.08rem !important;
+      }
+
+      /* Contact & Footer */
+      #contact {
+        padding-bottom: 0.35rem !important;
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+      }
+
+      #contact .mt-12 {
+        margin-top: 0.4rem !important;
+      }
+
+      #contact .grid.grid-cols-1.md\:grid-cols-3 {
+        display: grid !important;
+        grid-template-columns: repeat(3, 1fr) !important;
+        gap: 0.45rem !important;
+      }
+
+      #contact .grid.grid-cols-1.md\:grid-cols-3 > button,
+      #contact .grid.grid-cols-1.md\:grid-cols-3 > a,
+      #contact .grid.grid-cols-1.md\:grid-cols-3 > div {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: flex-start !important;
+        justify-content: center !important;
+        text-align: left !important;
+        padding: 0.45rem 0.65rem !important;
+        margin-bottom: 0 !important;
+      }
+
+      #contact .w-11.h-11 {
+        display: none !important;
+      }
+
+      #contact h3 {
+        margin-top: 0 !important;
+        font-size: 8pt !important;
+        text-transform: uppercase !important;
+        letter-spacing: 0.04em !important;
+        color: #1E3A8A !important;
+      }
+
+      #contact p {
+        margin-top: 0.12rem !important;
+        font-size: 8.25pt !important;
+        color: #0F172A !important;
+      }
+
+      #contact > div > div:last-child {
+        margin-top: 0.5rem !important;
+        text-align: left !important;
+      }
+
+      #contact > div > div:last-child h3 {
+        margin-bottom: 0.3rem !important;
+      }
+
+      #contact .flex.flex-wrap {
+        justify-content: flex-start !important;
+        gap: 0.4rem !important;
+      }
+
+      #contact .flex.flex-wrap a {
+        display: inline-flex !important;
+        flex-direction: row !important;
+        align-items: center !important;
+        gap: 0.35rem !important;
+        padding: 0.25rem 0.6rem !important;
+        margin-bottom: 0 !important;
+        background: #F8FAFC !important;
+        border: 1px solid #CBD5E1 !important;
+        border-radius: 4px !important;
+        font-size: 8pt !important;
+        font-weight: 600 !important;
+        text-decoration: none !important;
+      }
+
+      #contact .flex.flex-wrap a svg {
+        width: 12px !important;
+        height: 12px !important;
+        color: #1D4ED8 !important;
+        flex-shrink: 0 !important;
+      }
+
+      #contact .flex.flex-wrap a span {
+        background: transparent !important;
+        background-color: transparent !important;
+        border: none !important;
+        padding: 0 !important;
+        color: #0F172A !important;
+      }
+
+      footer {
+        background: #FFFFFF !important;
+        border-top: 1px solid #CBD5E1 !important;
+        padding: 0.35rem 0 0 0 !important;
+        margin-top: 0.35rem !important;
+        margin-bottom: 0 !important;
+        text-align: left !important;
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+        break-after: avoid !important;
+        page-break-after: avoid !important;
+      }
+
+      footer p {
+        margin: 0 !important;
+        font-size: 7.75pt !important;
+        color: #475569 !important;
+      }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-electric selection:text-white">
+
+  <!-- Animated Constellation Particle Network Background with Cursor Ripple & Glow -->
+  <canvas id="network-canvas" aria-hidden="true"></canvas>
+
+  <!-- Sticky Top Navigation Header -->
+  <header class="no-print sticky top-0 z-40 w-full bg-[#0F172A]/85 backdrop-blur-md border-b border-slateBorder/80">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between gap-4">
+      <a href="#home" class="text-lg sm:text-xl font-bold tracking-tight text-skyAccent hover:text-white transition-colors">
+        Jai Harini
+      </a>
+
+      <!-- Desktop Navigation Links -->
+      <nav aria-label="Primary Navigation" class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-200">
+        <a href="#home" class="nav-link active hover:text-white transition-colors" data-nav="home">Home</a>
+        <a href="#about" class="nav-link hover:text-white transition-colors" data-nav="about">About</a>
+        <a href="#experience" class="nav-link hover:text-white transition-colors" data-nav="experience">Experience</a>
+        <a href="#skills" class="nav-link hover:text-white transition-colors" data-nav="skills">Skills</a>
+        <a href="#projects" class="nav-link hover:text-white transition-colors" data-nav="projects">Projects</a>
+        <a href="#education" class="nav-link hover:text-white transition-colors" data-nav="education">Education</a>
+        <a href="#contact" class="nav-link hover:text-white transition-colors" data-nav="contact">Contact</a>
+      </nav>
+
+      <!-- Mobile Menu Toggle -->
+      <button
+        id="mobile-menu-btn"
+        type="button"
+        aria-label="Open navigation menu"
+        aria-expanded="false"
+        class="md:hidden p-2 rounded-lg border border-slateBorder bg-slateCard text-slate-100 hover:border-skyAccent transition-colors"
+      >
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"></path>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-menu" class="hidden md:hidden border-t border-slateBorder bg-[#0F172A]/95 px-5 py-4 grid grid-cols-2 gap-2 text-sm font-medium text-slate-200">
+      <a href="#home" class="mobile-nav-link py-2 px-3 rounded-md hover:bg-slateCard hover:text-white">Home</a>
+      <a href="#about" class="mobile-nav-link py-2 px-3 rounded-md hover:bg-slateCard hover:text-white">About</a>
+      <a href="#experience" class="mobile-nav-link py-2 px-3 rounded-md hover:bg-slateCard hover:text-white">Experience</a>
+      <a href="#skills" class="mobile-nav-link py-2 px-3 rounded-md hover:bg-slateCard hover:text-white">Skills</a>
+      <a href="#projects" class="mobile-nav-link py-2 px-3 rounded-md hover:bg-slateCard hover:text-white">Projects</a>
+      <a href="#education" class="mobile-nav-link py-2 px-3 rounded-md hover:bg-slateCard hover:text-white">Education</a>
+      <a href="#contact" class="mobile-nav-link py-2 px-3 rounded-md hover:bg-slateCard hover:text-white col-span-2">Contact</a>
+    </div>
+  </header>
+
+  <main class="relative z-10">
+
+    <!-- HERO SECTION -->
+    <section id="home" class="min-h-[82vh] flex items-center justify-center px-5 sm:px-8 pt-12 pb-16">
+      <div class="max-w-4xl mx-auto text-center">
+        <p class="font-mono text-xs sm:text-sm uppercase tracking-[0.22em] text-iceAccent font-semibold mb-4">
+          Software Developer &amp; AI Engineer
+        </p>
+        <h1 class="text-4xl sm:text-6xl font-extrabold tracking-tight text-white leading-tight">
+          Jai Harini K S
+        </h1>
+        <p class="mt-4 text-base sm:text-xl text-slate-200 font-medium max-w-2xl mx-auto leading-relaxed">
+          Building production Java &amp; Python backend services, React.js web applications, and multi-agent LLM automation systems.
+        </p>
+
+        <!-- Role / Snapshot Badges (No timelines or CGPA) -->
+        <div class="mt-8 flex flex-wrap items-center justify-center gap-3 text-xs sm:text-sm font-mono text-slate-200">
+          <span class="px-3.5 py-1.5 rounded-full border border-slateBorder bg-slateCard/85">
+            Inovate Solution Technology · Software Developer
+          </span>
+          <span class="px-3.5 py-1.5 rounded-full border border-slateBorder bg-slateCard/85">
+            B.Tech Artificial Intelligence &amp; Data Science
+          </span>
+          <span class="px-3.5 py-1.5 rounded-full border border-slateBorder bg-slateCard/85">
+            Madurai, Tamil Nadu, India
+          </span>
+        </div>
+
+        <!-- Primary Action Buttons -->
+        <div class="no-print mt-9 flex flex-wrap items-center justify-center gap-4">
+          <a
+            href="#projects"
+            class="px-6 py-3 rounded-lg bg-electric hover:bg-electricHover text-white text-sm font-semibold shadow-lg shadow-electric/30 transition-all"
+          >
+            Explore Projects
+          </a>
+          <a
+            href="#contact"
+            class="px-6 py-3 rounded-lg border border-slateBorder bg-slateCard/90 hover:border-skyAccent text-slate-100 hover:text-white text-sm font-semibold transition-all"
+          >
+            Contact Details
+          </a>
+          <button
+            type="button"
+            onclick="downloadResume()"
+            class="px-5 py-3 rounded-lg border border-slateBorder bg-slateSurface/80 hover:bg-slateCard hover:border-skyAccent text-slate-200 hover:text-white text-sm font-medium transition-all inline-flex items-center gap-2"
+          >
+            <svg class="w-4 h-4 text-iceAccent" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5 5-5M12 15V3"></path>
+            </svg>
+            <span>Download Resume</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT ME SECTION -->
+    <section id="about" class="py-20 px-5 sm:px-8">
+      <div class="max-w-3xl mx-auto text-center">
+        <h2 class="section-heading text-3xl sm:text-4xl font-bold text-iceAccent tracking-tight">
+          About Me
+        </h2>
+
+        <p class="mt-9 text-base sm:text-[17px] text-slate-200 leading-[1.8]">
+          I am a Software Developer at <strong class="text-white font-semibold">Inovate Solution Technology</strong> with a B.Tech in Artificial Intelligence and Data Science from K.L.N. College of Engineering. My daily engineering work centers on designing and shipping production REST APIs in <strong class="text-white font-semibold">Java</strong> and <strong class="text-white font-semibold">Python</strong>, optimizing relational schemas and queries in <strong class="text-white font-semibold">MySQL</strong>, and building responsive <strong class="text-white font-semibold">React.js</strong> interfaces for enterprise LMS, coding assessment, and link management platforms.
+        </p>
+
+        <p class="mt-5 text-base sm:text-[17px] text-slate-200 leading-[1.8]">
+          Alongside full-stack product delivery, I architect multi-model LLM pipelines and <strong class="text-white font-semibold">LangGraph</strong> browser automation agents—turning machine learning and backend software engineering into practical, reliable applications.
+        </p>
+      </div>
+    </section>
+
+    <!-- EXPERIENCE SECTION -->
+    <section id="experience" class="py-20 px-5 sm:px-8">
+      <div class="max-w-4xl mx-auto">
+        <div class="text-center mb-12">
+          <h2 class="section-heading text-3xl sm:text-4xl font-bold text-iceAccent tracking-tight">
+            Experience
+          </h2>
+        </div>
+
+        <div class="glass-card rounded-2xl p-6 sm:p-8">
+          <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-4 pb-6 border-b border-slateBorder">
+            <div>
+              <h3 class="text-xl sm:text-2xl font-bold text-white">
+                Software Developer
+              </h3>
+              <p class="mt-1 text-base font-medium text-iceAccent">
+                <a href="https://inovatesolutiontechnology.in/" target="_blank" rel="noopener noreferrer" class="hover:underline underline-offset-4">
+                  Inovate Solution Technology
+                </a>
+                <span class="text-slate-300 font-normal"> · Madurai, Tamil Nadu, India</span>
+              </p>
+            </div>
+            <div class="sm:text-right shrink-0">
+              <span class="inline-block font-mono text-xs sm:text-sm font-medium text-iceAccent bg-electric/15 border border-skyAccent/40 px-3 py-1 rounded-full">
+                Full-Stack &amp; Backend Engineering · On-site
+              </span>
+            </div>
+          </div>
+
+          <div class="mt-6">
+            <div class="flex items-center justify-between mb-4">
+              <p class="text-sm text-slate-300">
+                Full-stack &amp; backend engineering across Enterprise LMS, Campus Drive &amp; Digital Evaluation, and Link &amp; QR Management platforms.
+              </p>
+              <button
+                id="toggle-exp-btn"
+                type="button"
+                aria-expanded="true"
+                class="no-print shrink-0 ml-4 px-3 py-1.5 rounded-lg border border-slateBorder bg-slateDeep/70 hover:border-skyAccent text-xs font-mono text-iceAccent transition-colors"
+              >
+                Collapse
+              </button>
+            </div>
+
+            <ul id="exp-list" class="space-y-3.5 text-sm sm:text-[15px] text-slate-200 leading-relaxed">
+              <li class="flex items-start gap-3">
+                <span class="mt-2 w-1.5 h-1.5 rounded-full bg-skyAccent shrink-0"></span>
+                <span><strong class="text-white font-semibold">Production REST API Ownership:</strong> Designed, built, and maintained scalable RESTful APIs in Java and Python with authentication, role-based access control (RBAC), request validation, and structured error handling.</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="mt-2 w-1.5 h-1.5 rounded-full bg-skyAccent shrink-0"></span>
+                <span><strong class="text-white font-semibold">Enterprise LMS &amp; Coding Platform:</strong> Engineered backend services and React.js frontend integrations supporting structured coursework delivery, coding practice workflows, submission tracking, and learner progress analytics.</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="mt-2 w-1.5 h-1.5 rounded-full bg-skyAccent shrink-0"></span>
+                <span><strong class="text-white font-semibold">Campus Drive &amp; Digital Evaluation Platform:</strong> Built end-to-end assessment workflows—including test scheduling, candidate state management, automated scoring logic, and recruiter reporting pipelines—for high-concurrency campus hiring drives.</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="mt-2 w-1.5 h-1.5 rounded-full bg-skyAccent shrink-0"></span>
+                <span><strong class="text-white font-semibold">MySQL Database Design &amp; Query Optimization:</strong> Modeled normalized relational schemas, refactored multi-table joins, and added composite indexes in MySQL to improve query throughput and transactional integrity under peak loads.</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="mt-2 w-1.5 h-1.5 rounded-full bg-skyAccent shrink-0"></span>
+                <span><strong class="text-white font-semibold">Link &amp; QR Management Services:</strong> Developed URL routing, dynamic QR generation/tracking endpoints, and usage analytics services with clean API contracts and responsive React.js views.</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TECHNICAL SKILLS SECTION -->
+    <section id="skills" class="py-20 px-5 sm:px-8">
+      <div class="max-w-5xl mx-auto">
+        <div class="text-center mb-8">
+          <h2 class="section-heading text-3xl sm:text-4xl font-bold text-iceAccent tracking-tight">
+            Technical Skills
+          </h2>
+          <p class="no-print mt-5 text-sm text-slate-300">
+            Filter by domain or click any skill pill to inspect usage context and highlight matching projects below.
+          </p>
+        </div>
+
+        <!-- Domain Filter Buttons -->
+        <div role="tablist" aria-label="Filter technical skills" class="no-print flex flex-wrap items-center justify-center gap-2 mb-7">
+          <button type="button" data-skill-cat="all" class="skill-cat-btn px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium bg-electric text-white border border-electric transition-colors">
+            All Skills
+          </button>
+          <button type="button" data-skill-cat="Backend & APIs" class="skill-cat-btn px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium bg-slateCard text-slate-200 border border-slateBorder hover:border-skyAccent transition-colors">
+            Backend &amp; APIs
+          </button>
+          <button type="button" data-skill-cat="AI & Agents" class="skill-cat-btn px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium bg-slateCard text-slate-200 border border-slateBorder hover:border-skyAccent transition-colors">
+            AI &amp; Agents
+          </button>
+          <button type="button" data-skill-cat="Frontend & Web" class="skill-cat-btn px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium bg-slateCard text-slate-200 border border-slateBorder hover:border-skyAccent transition-colors">
+            Frontend &amp; Web
+          </button>
+          <button type="button" data-skill-cat="Databases & Tools" class="skill-cat-btn px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium bg-slateCard text-slate-200 border border-slateBorder hover:border-skyAccent transition-colors">
+            Databases &amp; Tools
+          </button>
+        </div>
+
+        <!-- Interactive Skill Context Inspector Banner -->
+        <div id="skill-inspector" class="hidden no-print max-w-3xl mx-auto mb-7 p-4 rounded-xl border border-skyAccent/60 bg-slateCard/95 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="text-xs sm:text-sm text-slate-100">
+            <span id="inspector-skill-name" class="font-mono font-semibold text-iceAccent"></span>
+            <span class="mx-2 text-slate-400">—</span>
+            <span id="inspector-skill-detail"></span>
+          </div>
+          <div class="flex items-center gap-3 shrink-0 text-xs font-mono">
+            <a href="#projects" class="text-iceAccent hover:underline underline-offset-4">
+              View matching projects
+            </a>
+            <button type="button" onclick="clearSkillSelection()" class="px-2.5 py-1 rounded border border-slateBorder bg-slateDeep text-slate-200 hover:text-white">
+              Clear
+            </button>
+          </div>
+        </div>
+
+        <!-- Centered Pill Cloud -->
+        <div id="skills-cloud" class="flex flex-wrap items-center justify-center gap-3 max-w-4xl mx-auto">
+          <!-- Populated dynamically via JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS SECTION -->
+    <section id="projects" class="py-20 px-5 sm:px-8">
+      <div class="max-w-5xl mx-auto">
+        <div class="text-center mb-10">
+          <h2 class="section-heading text-3xl sm:text-4xl font-bold text-iceAccent tracking-tight">
+            Projects
+          </h2>
+        </div>
+
+        <!-- Search Input Bar -->
+        <div class="no-print flex flex-col sm:flex-row items-center justify-between gap-4 mb-8">
+          <p class="text-xs sm:text-sm text-slate-300">
+            Click any project card to inspect full overview, roles, and technical responsibilities.
+          </p>
+
+          <div class="relative w-full sm:w-72">
+            <input
+              id="project-search"
+              type="text"
+              placeholder="Search by tech or keyword..."
+              aria-label="Search projects"
+              class="w-full pl-9 pr-8 py-2 rounded-lg border border-slateBorder bg-slateCard/90 text-xs sm:text-sm text-white placeholder:text-slate-400 focus:outline-none focus:border-skyAccent"
+            />
+            <svg class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z"></path>
+            </svg>
+            <button
+              id="clear-search-btn"
+              type="button"
+              aria-label="Clear search"
+              class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-xs text-slate-300 hover:text-white"
+            >
+              ×
+            </button>
+          </div>
+        </div>
+
+        <!-- Project Cards Grid -->
+        <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <!-- Populated dynamically via JS -->
+        </div>
+
+        <div id="projects-empty" class="hidden glass-card rounded-2xl p-10 text-center">
+          <p class="text-slate-300 text-sm">No projects match your active search criteria.</p>
+          <button type="button" onclick="resetProjectFilters()" class="mt-4 px-4 py-2 rounded-lg bg-electric hover:bg-electricHover text-white text-xs font-semibold">
+            Reset Search
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- EDUCATION SECTION -->
+    <section id="education" class="py-20 px-5 sm:px-8">
+      <div class="max-w-4xl mx-auto">
+        <div class="text-center mb-12">
+          <h2 class="section-heading text-3xl sm:text-4xl font-bold text-iceAccent tracking-tight">
+            Education
+          </h2>
+        </div>
+
+        <div class="timeline-line space-y-6">
+          <!-- B.Tech Only (No timeline, no CGPA, no school, no symposium) -->
+          <div class="timeline-item glass-card rounded-2xl p-6 sm:p-7">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <span class="font-mono text-xs sm:text-sm font-semibold text-iceAccent">
+                Undergraduate Degree
+              </span>
+              <span class="font-mono text-xs sm:text-sm font-semibold text-iceAccent">
+                Sivagangai, Tamil Nadu
+              </span>
+            </div>
+            <h3 class="mt-2 text-lg sm:text-xl font-bold text-white">
+              K.L.N. College of Engineering
+            </h3>
+            <p class="mt-1 text-sm sm:text-base text-slate-200 font-medium">
+              Bachelor of Technology in Artificial Intelligence and Data Science
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section id="contact" class="py-20 px-5 sm:px-8">
+      <div class="max-w-4xl mx-auto text-center">
+        <h2 class="section-heading text-3xl sm:text-4xl font-bold text-iceAccent tracking-tight">
+          Contact
+        </h2>
+
+        <!-- 3-Column Contact Cards -->
+        <div class="mt-12 grid grid-cols-1 md:grid-cols-3 gap-5">
+          <button
+            type="button"
+            onclick="copyEmail()"
+            class="glass-card rounded-2xl p-7 text-center group cursor-pointer focus:outline-none focus:border-skyAccent"
+          >
+            <div class="w-11 h-11 mx-auto rounded-full bg-electric/20 border border-skyAccent/40 flex items-center justify-center text-iceAccent group-hover:bg-electric group-hover:text-white transition-colors">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+              </svg>
+            </div>
+            <h3 class="mt-4 text-base font-bold text-white">Email</h3>
+            <p class="mt-1.5 font-mono text-xs sm:text-sm text-slate-200 group-hover:text-iceAccent transition-colors">
+              jaiharini004@gmail.com
+            </p>
+            <span id="copy-hint" class="no-print mt-2 inline-block font-mono text-[11px] text-iceAccent">
+              Click to copy
+            </span>
+          </button>
+
+          <a
+            href="tel:+918807927795"
+            class="glass-card rounded-2xl p-7 text-center group block"
+          >
+            <div class="w-11 h-11 mx-auto rounded-full bg-electric/20 border border-skyAccent/40 flex items-center justify-center text-iceAccent group-hover:bg-electric group-hover:text-white transition-colors">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path>
+              </svg>
+            </div>
+            <h3 class="mt-4 text-base font-bold text-white">Phone</h3>
+            <p class="mt-1.5 font-mono text-xs sm:text-sm text-slate-200 group-hover:text-iceAccent transition-colors">
+              +91 88079 27795
+            </p>
+            <span class="no-print mt-2 inline-block font-mono text-[11px] text-slate-300">
+              Direct call
+            </span>
+          </a>
+
+          <div class="glass-card rounded-2xl p-7 text-center">
+            <div class="w-11 h-11 mx-auto rounded-full bg-electric/20 border border-skyAccent/40 flex items-center justify-center text-iceAccent">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+              </svg>
+            </div>
+            <h3 class="mt-4 text-base font-bold text-white">Location</h3>
+            <p class="mt-1.5 text-xs sm:text-sm text-slate-200">
+              Madurai, Tamil Nadu, India
+            </p>
+            <span class="no-print mt-2 inline-block font-mono text-[11px] text-slate-300">
+              Open to SWE &amp; AI Roles
+            </span>
+          </div>
+        </div>
+
+        <!-- Professional Links Row -->
+        <div class="mt-12">
+          <h3 class="text-lg font-bold text-white mb-5">Professional Profiles</h3>
+          <div class="flex flex-wrap items-center justify-center gap-4">
+            <a
+              href="https://www.linkedin.com/in/jaiharini004/"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="LinkedIn Profile"
+              class="inline-flex items-center gap-2.5 px-5 py-2.5 rounded-xl glass-card text-sm font-medium text-slate-100 hover:text-white"
+            >
+              <svg class="w-4 h-4 text-iceAccent" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M19 3A2 2 0 0 1 21 5V19A2 2 0 0 1 19 21H5A2 2 0 0 1 3 19V5A2 2 0 0 1 5 3H19M18.5 18.5V13.2A3.26 3.26 0 0 0 15.24 9.94C14.39 9.94 13.4 10.46 12.92 11.24V10.13H10.13V18.5H12.92V13.57C12.92 12.8 13.54 12.17 14.31 12.17A1.4 1.4 0 0 1 15.71 13.57V18.5H18.5M6.88 8.56A1.68 1.68 0 0 0 8.56 6.88C8.56 5.95 7.81 5.19 6.88 5.19A1.69 1.69 0 0 0 5.19 6.88C5.19 7.81 5.95 8.56 6.88 8.56M8.27 18.5V10.13H5.5V18.5H8.27Z"></path>
+              </svg>
+              <span>LinkedIn</span>
+            </a>
+
+            <a
+              href="https://github.com/jaiharini004"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="GitHub Profile"
+              class="inline-flex items-center gap-2.5 px-5 py-2.5 rounded-xl glass-card text-sm font-medium text-slate-100 hover:text-white"
+            >
+              <svg class="w-4 h-4 text-iceAccent" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5c.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34c-.46-1.16-1.11-1.47-1.11-1.47c-.91-.62.07-.6.07-.6c1 .07 1.53 1.03 1.53 1.03c.87 1.52 2.34 1.07 2.91.83c.09-.65.35-1.09.63-1.34c-2.22-.25-4.55-1.11-4.55-4.92c0-1.11.38-2 1.03-2.71c-.1-.25-.45-1.29.1-2.64c0 0 .84-.27 2.75 1.02c.79-.22 1.65-.33 2.5-.33c.85 0 1.71.11 2.5.33c1.91-1.29 2.75-1.02 2.75-1.02c.55 1.35.2 2.39.1 2.64c.65.71 1.03 1.6 1.03 2.71c0 3.82-2.34 4.66-4.57 4.91c.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2Z"></path>
+              </svg>
+              <span>GitHub</span>
+            </a>
+
+            <a
+              href="https://leetcode.com/u/jaiharini004/"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="LeetCode Profile"
+              class="inline-flex items-center gap-2.5 px-5 py-2.5 rounded-xl glass-card text-sm font-medium text-slate-100 hover:text-white"
+            >
+              <svg class="w-4 h-4 text-iceAccent" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path>
+              </svg>
+              <span>LeetCode</span>
+            </a>
+
+            <a
+              href="https://inovatesolutiontechnology.in/"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Inovate Solution Technology"
+              class="inline-flex items-center gap-2.5 px-5 py-2.5 rounded-xl glass-card text-sm font-medium text-slate-100 hover:text-white"
+            >
+              <svg class="w-4 h-4 text-iceAccent" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9"></path>
+              </svg>
+              <span>Inovate Solution Technology</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Full-Width Footer -->
+  <footer class="relative z-10 border-t border-slateBorder bg-[#0B1120]/90 py-6 px-5 text-center">
+    <p class="text-xs sm:text-sm text-slate-300">
+      Jai Harini K S &middot; Software Developer &amp; AI Engineer
+    </p>
+  </footer>
+
+  <!-- Toast Notification for Copy Email -->
+  <div
+    id="copy-toast"
+    role="status"
+    aria-live="polite"
+    class="no-print fixed bottom-5 right-5 z-50 hidden items-center gap-2.5 px-4 py-3 rounded-xl bg-slateCard border border-skyAccent text-white text-xs font-mono shadow-xl"
+  >
+    <span class="w-2 h-2 rounded-full bg-skyAccent"></span>
+    <span>Copied jaiharini004@gmail.com to clipboard</span>
+  </div>
+
+  <!-- Interactive Project Detail Modal (No timelines) -->
+  <div
+    id="project-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modal-title"
+    class="no-print hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#070B14]/75 backdrop-blur-sm"
+  >
+    <div class="relative w-full max-w-2xl rounded-2xl border border-slateBorder bg-[#162036] p-6 sm:p-8 shadow-2xl max-h-[90vh] overflow-y-auto">
+      <div class="flex items-start justify-between gap-4 pb-4 border-b border-slateBorder">
+        <div>
+          <div class="flex flex-wrap items-center gap-2">
+            <span id="modal-category" class="font-mono text-xs font-semibold px-2.5 py-0.5 rounded bg-electric/20 border border-skyAccent/40 text-iceAccent"></span>
+          </div>
+          <h3 id="modal-title" class="mt-2.5 text-xl sm:text-2xl font-bold text-white leading-snug"></h3>
+          <p id="modal-org" class="mt-1 text-xs sm:text-sm text-iceAccent font-medium"></p>
+        </div>
+
+        <button
+          id="close-modal-btn"
+          type="button"
+          aria-label="Close modal"
+          class="px-3 py-1.5 rounded-lg border border-slateBorder bg-slateCard text-xs font-mono text-slate-200 hover:text-white hover:border-skyAccent transition-colors"
+        >
+          Close [Esc]
+        </button>
+      </div>
+
+      <p id="modal-summary" class="mt-5 text-sm sm:text-[15px] text-slate-200 leading-relaxed"></p>
+
+      <div class="mt-6">
+        <h4 class="font-mono text-xs uppercase tracking-wider font-semibold text-iceAccent mb-3">
+          Roles &amp; Responsibilities
+        </h4>
+        <ul id="modal-notes" class="space-y-2.5 text-sm text-slate-200 leading-relaxed"></ul>
+      </div>
+
+      <div class="mt-7 pt-5 border-t border-slateBorder flex flex-wrap items-center justify-between gap-4">
+        <div id="modal-tags" class="flex flex-wrap gap-1.5"></div>
+        <a
+          id="modal-link"
+          href="#"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-electric hover:bg-electricHover text-white text-xs sm:text-sm font-semibold transition-colors"
+        >
+          <span id="modal-link-label">Open Link</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. INTERACTIVE CONSTELLATION + CURSOR GLOW, RIPPLE & MAGNETIC PARTICLES
+    // =========================================================================
+    (function initInteractiveNetwork() {
+      const canvas = document.getElementById('network-canvas');
+      const ctx = canvas.getContext('2d');
+      let width = (canvas.width = window.innerWidth);
+      let height = (canvas.height = window.innerHeight);
+
+      const mouse = { x: null, y: null, radius: 185 };
+      const trail = [];
+      const ripples = [];
+      let particles = [];
+
+      function getParticleCount() {
+        const area = width * height;
+        return Math.min(125, Math.max(50, Math.floor(area / 13500)));
+      }
+
+      class Particle {
+        constructor() {
+          this.x = Math.random() * width;
+          this.y = Math.random() * height;
+          this.baseVx = (Math.random() - 0.5) * 0.55;
+          this.baseVy = (Math.random() - 0.5) * 0.55;
+          this.vx = this.baseVx;
+          this.vy = this.baseVy;
+          this.size = Math.random() * 1.9 + 1.2;
+        }
+
+        update() {
+          this.x += this.vx;
+          this.y += this.vy;
+
+          this.vx += (this.baseVx - this.vx) * 0.04;
+          this.vy += (this.baseVy - this.vy) * 0.04;
+
+          if (this.x < 0) { this.x = 0; this.vx *= -1; this.baseVx *= -1; }
+          if (this.x > width) { this.x = width; this.vx *= -1; this.baseVx *= -1; }
+          if (this.y < 0) { this.y = 0; this.vy *= -1; this.baseVy *= -1; }
+          if (this.y > height) { this.y = height; this.vy *= -1; this.baseVy *= -1; }
+
+          if (mouse.x !== null && mouse.y !== null) {
+            const dx = mouse.x - this.x;
+            const dy = mouse.y - this.y;
+            const dist = Math.hypot(dx, dy);
+            if (dist < mouse.radius && dist > 1) {
+              const force = (mouse.radius - dist) / mouse.radius;
+              const angle = Math.atan2(dy, dx);
+              this.vx -= Math.cos(angle) * force * 0.28 + Math.sin(angle) * force * 0.14;
+              this.vy -= Math.sin(angle) * force * 0.28 - Math.cos(angle) * force * 0.14;
+            }
+          }
+        }
+
+        draw() {
+          let drawSize = this.size;
+          let alpha = 0.62;
+
+          if (mouse.x !== null && mouse.y !== null) {
+            const d = Math.hypot(this.x - mouse.x, this.y - mouse.y);
+            if (d < mouse.radius) {
+              const boost = 1 - d / mouse.radius;
+              drawSize += boost * 1.8;
+              alpha = Math.min(1, 0.62 + boost * 0.38);
+            }
+          }
+
+          ctx.beginPath();
+          ctx.arc(this.x, this.y, drawSize, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(147, 197, 253, ${alpha.toFixed(3)})`;
+          ctx.fill();
+        }
+      }
+
+      function createParticles() {
+        particles = [];
+        const count = getParticleCount();
+        for (let i = 0; i < count; i++) {
+          particles.push(new Particle());
+        }
+      }
+
+      function drawCursorEffects() {
+        if (mouse.x !== null && mouse.y !== null) {
+          const grad = ctx.createRadialGradient(mouse.x, mouse.y, 0, mouse.x, mouse.y, 210);
+          grad.addColorStop(0, 'rgba(96, 165, 250, 0.16)');
+          grad.addColorStop(0.5, 'rgba(59, 130, 246, 0.06)');
+          grad.addColorStop(1, 'rgba(59, 130, 246, 0)');
+          ctx.fillStyle = grad;
+          ctx.beginPath();
+          ctx.arc(mouse.x, mouse.y, 210, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        for (let i = trail.length - 1; i >= 0; i--) {
+          const pt = trail[i];
+          pt.alpha -= 0.032;
+          pt.radius *= 0.96;
+          if (pt.alpha <= 0) {
+            trail.splice(i, 1);
+            continue;
+          }
+          ctx.beginPath();
+          ctx.arc(pt.x, pt.y, pt.radius, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(147, 197, 253, ${(pt.alpha * 0.35).toFixed(3)})`;
+          ctx.fill();
+        }
+
+        for (let i = ripples.length - 1; i >= 0; i--) {
+          const r = ripples[i];
+          r.radius += 4.2;
+          r.alpha -= 0.022;
+          if (r.alpha <= 0) {
+            ripples.splice(i, 1);
+            continue;
+          }
+          ctx.beginPath();
+          ctx.arc(r.x, r.y, r.radius, 0, Math.PI * 2);
+          ctx.strokeStyle = `rgba(96, 165, 250, ${r.alpha.toFixed(3)})`;
+          ctx.lineWidth = 1.5;
+          ctx.stroke();
+        }
+      }
+
+      function connectParticles() {
+        const maxDist = 155;
+        for (let i = 0; i < particles.length; i++) {
+          for (let j = i + 1; j < particles.length; j++) {
+            const dx = particles[i].x - particles[j].x;
+            const dy = particles[i].y - particles[j].y;
+            const dist = Math.hypot(dx, dy);
+
+            if (dist < maxDist) {
+              const alpha = (1 - dist / maxDist) * 0.28;
+              ctx.beginPath();
+              ctx.strokeStyle = `rgba(147, 197, 253, ${alpha.toFixed(3)})`;
+              ctx.lineWidth = 0.9;
+              ctx.moveTo(particles[i].x, particles[i].y);
+              ctx.lineTo(particles[j].x, particles[j].y);
+              ctx.stroke();
+            }
+          }
+
+          if (mouse.x !== null && mouse.y !== null) {
+            const dxm = particles[i].x - mouse.x;
+            const dym = particles[i].y - mouse.y;
+            const distM = Math.hypot(dxm, dym);
+            if (distM < 195) {
+              const alphaM = (1 - distM / 195) * 0.52;
+              ctx.beginPath();
+              ctx.strokeStyle = `rgba(96, 165, 250, ${alphaM.toFixed(3)})`;
+              ctx.lineWidth = 1.25;
+              ctx.moveTo(particles[i].x, particles[i].y);
+              ctx.lineTo(mouse.x, mouse.y);
+              ctx.stroke();
+            }
+          }
+        }
+      }
+
+      function animate() {
+        ctx.clearRect(0, 0, width, height);
+        drawCursorEffects();
+        for (let i = 0; i < particles.length; i++) {
+          particles[i].update();
+          particles[i].draw();
+        }
+        connectParticles();
+        requestAnimationFrame(animate);
+      }
+
+      window.addEventListener('resize', () => {
+        width = canvas.width = window.innerWidth;
+        height = canvas.height = window.innerHeight;
+        createParticles();
+      });
+
+      window.addEventListener('mousemove', (e) => {
+        mouse.x = e.clientX;
+        mouse.y = e.clientY;
+        trail.push({ x: e.clientX, y: e.clientY, radius: 7, alpha: 0.9 });
+        if (trail.length > 26) trail.shift();
+      }, { passive: true });
+
+      window.addEventListener('click', (e) => {
+        ripples.push({ x: e.clientX, y: e.clientY, radius: 8, alpha: 0.75 });
+        for (const p of particles) {
+          const dx = p.x - e.clientX;
+          const dy = p.y - e.clientY;
+          const dist = Math.hypot(dx, dy);
+          if (dist < 220 && dist > 1) {
+            const push = ((220 - dist) / 220) * 3.2;
+            p.vx += (dx / dist) * push;
+            p.vy += (dy / dist) * push;
+          }
+        }
+      }, { passive: true });
+
+      window.addEventListener('mouseleave', () => {
+        mouse.x = null;
+        mouse.y = null;
+      });
+
+      createParticles();
+      animate();
+    })();
+
+    // Cursor spotlight tracking inside glass cards
+    document.addEventListener('mousemove', (e) => {
+      const cards = document.querySelectorAll('.glass-card');
+      for (const card of cards) {
+        const rect = card.getBoundingClientRect();
+        card.style.setProperty('--mouse-x', `${e.clientX - rect.left}px`);
+        card.style.setProperty('--mouse-y', `${e.clientY - rect.top}px`);
+      }
+    }, { passive: true });
+
+    // =========================================================================
+    // 2. PORTFOLIO DATA (Aligned with Resume Projects, No Timelines)
+    // =========================================================================
+    const SKILLS = [
+      { name: 'Java', category: 'Backend & APIs', detail: 'Production REST APIs, RBAC, and enterprise LMS/evaluation workflows at Inovate Solution Technology.', projects: ['coding-lms', 'campus-eval', 'link-qr'] },
+      { name: 'Python', category: 'Backend & APIs', detail: 'Backend APIs, FastAPI/Flask services, LangGraph orchestration, and ML inference pipelines.', projects: ['coding-lms', 'campus-eval', 'link-qr'] },
+      { name: 'C#', category: 'Backend & APIs', detail: 'Object-oriented backend application logic, strongly typed services, and enterprise API development.', projects: ['coding-lms', 'campus-eval'] },
+      { name: '.NET', category: 'Backend & APIs', detail: 'Enterprise RESTful web API architecture, backend service layers, and relational data access workflows.', projects: ['coding-lms', 'campus-eval'] },
+      { name: 'REST APIs', category: 'Backend & APIs', detail: 'Validated JSON endpoints, authentication guards, and analytics routes across web and SaaS apps.', projects: ['coding-lms', 'campus-eval', 'link-qr'] },
+      { name: 'FastAPI', category: 'Backend & APIs', detail: 'Asynchronous Python API pipelines for LLM content generation and structured response parsing.', projects: [] },
+      { name: 'Flask', category: 'Backend & APIs', detail: 'Lightweight web APIs and role-based backend routes for web applications.', projects: [] },
+      { name: 'Role-Based Access Control (RBAC)', category: 'Backend & APIs', detail: 'Multi-role permission guards governing administrator, evaluator, and candidate workflows.', projects: ['coding-lms', 'campus-eval'] },
+
+      { name: 'LangGraph', category: 'AI & Agents', detail: 'Cyclic state machines and multi-step autonomous research workflows.', projects: [] },
+      { name: 'LangChain', category: 'AI & Agents', detail: 'Provider-agnostic model abstractions and structured tool-calling across LLM APIs.', projects: [] },
+      { name: 'Large Language Models (LLMs)', category: 'AI & Agents', detail: 'Multi-provider LLM pipelines supporting OpenAI, Anthropic, Groq, DeepSeek, and Ollama.', projects: [] },
+      { name: 'Prompt Engineering', category: 'AI & Agents', detail: 'Modular prompt chains, JSON plan repair, and structured output validation.', projects: [] },
+      { name: 'Model Context Protocol (MCP)', category: 'AI & Agents', detail: 'Dynamic external tool schema registration and runtime execution.', projects: [] },
+      { name: 'Playwright', category: 'AI & Agents', detail: 'Automated Chromium DOM inspection, anti-detection waits, and concurrent browser contexts.', projects: [] },
+      { name: 'RAG & Agent Memory', category: 'AI & Agents', detail: 'Rolling cross-session context windows and retrieval-augmented synthesis.', projects: [] },
+      { name: 'TensorFlow / Keras (CNNs)', category: 'AI & Agents', detail: 'Convolutional Neural Networks and deep learning classification pipelines.', projects: [] },
+
+      { name: 'React.js', category: 'Frontend & Web', detail: 'Responsive enterprise dashboards, coding exercise views, and evaluation interfaces.', projects: ['coding-lms', 'campus-eval', 'link-qr'] },
+      { name: 'JavaScript', category: 'Frontend & Web', detail: 'Interactive client-side workflows, form validations, and dynamic UI states.', projects: ['coding-lms', 'campus-eval', 'link-qr'] },
+      { name: 'HTML5 & CSS3', category: 'Frontend & Web', detail: 'Clean, accessible, responsive web layouts and interactive learning workspaces.', projects: ['coding-lms', 'campus-eval', 'link-qr'] },
+      { name: 'Gradio', category: 'Frontend & Web', detail: 'Multi-tab telemetry UI streaming live actions and research controls.', projects: [] },
+      { name: 'Streamlit', category: 'Frontend & Web', detail: 'Real-time ML inference and interactive analytics web interfaces.', projects: [] },
+
+      { name: 'MySQL', category: 'Databases & Tools', detail: 'Normalized relational schemas, refactored joins, and composite indexes for concurrent loads.', projects: ['coding-lms', 'campus-eval', 'link-qr'] },
+      { name: 'Query Indexing & Tuning', category: 'Databases & Tools', detail: 'Optimized multi-table SQL queries and transactional integrity under peak assessment traffic.', projects: ['coding-lms', 'campus-eval'] },
+      { name: 'Docker', category: 'Databases & Tools', detail: 'Containerized multi-service deployments and isolated runtime environments.', projects: [] },
+      { name: 'Git & GitHub', category: 'Databases & Tools', detail: 'Branching workflows, code reviews, and collaborative repository management.', projects: ['coding-lms', 'campus-eval', 'link-qr'] }
+    ];
+
+    const PROJECTS = [
+      {
+        id: 'coding-lms',
+        title: 'Coding Platform & Enterprise LMS',
+        org: 'Inovate Solution Technology',
+        category: 'Enterprise SaaS',
+        summary: 'Full-stack Learning Management System and interactive coding practice platform designed to manage structured coursework delivery, hands-on programming exercises, automated submission tracking, and real-time learner progress analytics.',
+        notes: [
+          'Architected backend REST APIs in Java and Python to handle curriculum modules, coding problem submissions, and automated evaluation tracking.',
+          'Built responsive React.js and JavaScript interfaces for student workspaces and instructor analytics dashboards.',
+          'Modeled normalized relational schemas and optimized MySQL persistence for reliable submission histories and progress reporting.'
+        ],
+        tags: ['Java', 'Python', 'C#', '.NET', 'React.js', 'REST APIs', 'MySQL'],
+        link: 'https://inovatesolutiontechnology.in/',
+        linkLabel: 'Visit Inovate Solution Technology'
+      },
+      {
+        id: 'campus-eval',
+        title: 'Campus Drive & Digital Evaluation Platform',
+        org: 'Inovate Solution Technology',
+        category: 'Enterprise SaaS',
+        summary: 'Enterprise digital hiring and online assessment system built to streamline campus recruitment drives, test scheduling, candidate state tracking, automated scoring, and structured evaluation reporting.',
+        notes: [
+          'Developed multi-role REST endpoints with RBAC governing administrator, evaluator, and candidate workflows during high-concurrency campus drives.',
+          'Implemented test scheduling, candidate state transitions, and automated scoring pipelines.',
+          'Designed composite-indexed MySQL schemas alongside React.js assessment management views for real-time evaluation tracking.'
+        ],
+        tags: ['Java', 'Python', 'C#', '.NET', 'React.js', 'RBAC', 'MySQL'],
+        link: 'https://inovatesolutiontechnology.in/',
+        linkLabel: 'Visit Inovate Solution Technology'
+      },
+      {
+        id: 'link-qr',
+        title: 'Link & QR Management System',
+        org: 'Inovate Solution Technology',
+        category: 'Enterprise SaaS',
+        summary: 'Full-stack URL routing, dynamic QR code generation, and link engagement analytics platform supported by low-latency API endpoints and relational usage tracking.',
+        notes: [
+          'Engineered URL redirect resolution, link lifecycle management, and dynamic QR generation services in Java and Python.',
+          'Designed relational usage-tracking tables in MySQL to capture click telemetry and engagement metrics cleanly.',
+          'Connected React.js management dashboards via validated API contracts and responsive UI components.'
+        ],
+        tags: ['Java', 'Python', 'React.js', 'REST APIs', 'MySQL'],
+        link: 'https://inovatesolutiontechnology.in/',
+        linkLabel: 'Visit Inovate Solution Technology'
+      }
+    ];
+
+    // =========================================================================
+    // 3. INTERACTIVE RENDERING & STATE HANDLERS
+    // =========================================================================
+    let activeSkillCat = 'all';
+    let selectedSkill = null;
+    let searchQuery = '';
+
+    // Render Skills Cloud
+    const skillsCloud = document.getElementById('skills-cloud');
+    function renderSkills() {
+      const visibleSkills = activeSkillCat === 'all'
+        ? SKILLS
+        : SKILLS.filter(s => s.category === activeSkillCat);
+
+      skillsCloud.innerHTML = visibleSkills.map(skill => {
+        const isSelected = selectedSkill && selectedSkill.name === skill.name;
+        return `
+          <button
+            type="button"
+            onclick="toggleSkillSelection('${skill.name.replace(/'/g, "\\'")}')"
+            class="skill-pill ${isSelected ? 'selected' : ''} px-4 py-2.5 rounded-lg text-xs sm:text-sm font-medium text-slate-100 cursor-pointer"
+          >
+            ${skill.name}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function toggleSkillSelection(skillName) {
+      if (selectedSkill && selectedSkill.name === skillName) {
+        clearSkillSelection();
+        return;
+      }
+      const match = SKILLS.find(s => s.name === skillName);
+      if (!match) return;
+
+      selectedSkill = match;
+      document.getElementById('inspector-skill-name').textContent = match.name;
+      document.getElementById('inspector-skill-detail').textContent = match.detail;
+      document.getElementById('skill-inspector').classList.remove('hidden');
+
+      renderSkills();
+      renderProjects();
+    }
+
+    function clearSkillSelection() {
+      selectedSkill = null;
+      document.getElementById('skill-inspector').classList.add('hidden');
+      renderSkills();
+      renderProjects();
+    }
+
+    document.querySelectorAll('.skill-cat-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        activeSkillCat = btn.dataset.skillCat;
+        document.querySelectorAll('.skill-cat-btn').forEach(b => {
+          b.classList.remove('bg-electric', 'text-white', 'border-electric');
+          b.classList.add('bg-slateCard', 'text-slate-200', 'border-slateBorder');
+        });
+        btn.classList.add('bg-electric', 'text-white', 'border-electric');
+        btn.classList.remove('bg-slateCard', 'text-slate-200', 'border-slateBorder');
+        renderSkills();
+      });
+    });
+
+    // Render Projects Grid (No timelines)
+    const projectsGrid = document.getElementById('projects-grid');
+    const projectsEmpty = document.getElementById('projects-empty');
+
+    function renderProjects() {
+      const q = searchQuery.trim().toLowerCase();
+      const filtered = PROJECTS.filter(project => {
+        return !q ||
+          project.title.toLowerCase().includes(q) ||
+          project.org.toLowerCase().includes(q) ||
+          project.summary.toLowerCase().includes(q) ||
+          project.notes.some(n => n.toLowerCase().includes(q)) ||
+          project.tags.some(t => t.toLowerCase().includes(q));
+      });
+
+      if (filtered.length === 0) {
+        projectsGrid.innerHTML = '';
+        projectsEmpty.classList.remove('hidden');
+        return;
+      }
+
+      projectsEmpty.classList.add('hidden');
+
+      projectsGrid.innerHTML = filtered.map(project => {
+        const isHighlighted = selectedSkill && selectedSkill.projects.includes(project.id);
+        const highlightRing = isHighlighted
+          ? 'border-skyAccent ring-2 ring-skyAccent/60 shadow-lg shadow-electric/25'
+          : '';
+
+        return `
+          <article
+            tabindex="0"
+            role="button"
+            aria-label="Inspect project ${project.title}"
+            onclick="openProjectModal('${project.id}')"
+            onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openProjectModal('${project.id}');}"
+            class="glass-card ${highlightRing} rounded-2xl p-6 sm:p-7 flex flex-col justify-between cursor-pointer focus:outline-none focus:border-skyAccent"
+          >
+            <div>
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                <span class="font-mono text-[11px] font-semibold px-2.5 py-0.5 rounded bg-electric/15 border border-skyAccent/40 text-iceAccent">
+                  ${project.category}
+                </span>
+              </div>
+
+              <h3 class="text-lg sm:text-xl font-bold text-white leading-snug">
+                ${project.title}
+              </h3>
+
+              <p class="mt-1 font-mono text-xs text-slate-300">
+                ${project.org}
+              </p>
+
+              <p class="mt-3 text-sm text-slate-200 leading-relaxed">
+                ${project.summary}
+              </p>
+            </div>
+
+            <div class="mt-6">
+              <div class="flex flex-wrap gap-2 mb-5">
+                ${project.tags.map(tag => `
+                  <span class="font-mono text-[11px] px-2.5 py-1 rounded-md bg-slateDeep/85 border border-slateBorder text-slate-200">
+                    ${tag}
+                  </span>
+                `).join('')}
+              </div>
+
+              <ul class="hidden print:block mt-2 pt-2 border-t border-slate-200 space-y-1 text-xs text-slate-800 list-disc pl-4">
+                ${project.notes.map(note => `<li>${note}</li>`).join('')}
+              </ul>
+
+              <div class="no-print">
+                <span class="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-electric hover:bg-electricHover text-white text-xs sm:text-sm font-semibold transition-colors">
+                  View Project Details
+                </span>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    const projectSearchInput = document.getElementById('project-search');
+    const clearSearchBtn = document.getElementById('clear-search-btn');
+
+    projectSearchInput.addEventListener('input', (e) => {
+      searchQuery = e.target.value;
+      clearSearchBtn.classList.toggle('hidden', !searchQuery);
+      renderProjects();
+    });
+
+    clearSearchBtn.addEventListener('click', () => {
+      searchQuery = '';
+      projectSearchInput.value = '';
+      clearSearchBtn.classList.add('hidden');
+      renderProjects();
+    });
+
+    function resetProjectFilters() {
+      searchQuery = '';
+      projectSearchInput.value = '';
+      clearSearchBtn.classList.add('hidden');
+      renderProjects();
+    }
+
+    // Project Detail Modal (No timelines)
+    const projectModal = document.getElementById('project-modal');
+    const closeModalBtn = document.getElementById('close-modal-btn');
+
+    function openProjectModal(projectId) {
+      const project = PROJECTS.find(p => p.id === projectId);
+      if (!project) return;
+
+      document.getElementById('modal-category').textContent = project.category;
+      document.getElementById('modal-title').textContent = project.title;
+      document.getElementById('modal-org').textContent = project.org;
+      document.getElementById('modal-summary').textContent = project.summary;
+
+      document.getElementById('modal-notes').innerHTML = project.notes.map(note => `
+        <li class="flex items-start gap-3">
+          <span class="mt-2 w-1.5 h-1.5 rounded-full bg-skyAccent shrink-0"></span>
+          <span>${note}</span>
+        </li>
+      `).join('');
+
+      document.getElementById('modal-tags').innerHTML = project.tags.map(tag => `
+        <span class="font-mono text-xs px-2.5 py-1 rounded-md bg-slateDeep border border-slateBorder text-slate-200">
+          ${tag}
+        </span>
+      `).join('');
+
+      const linkEl = document.getElementById('modal-link');
+      linkEl.href = project.link;
+      document.getElementById('modal-link-label').textContent = project.linkLabel;
+
+      projectModal.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeProjectModal() {
+      projectModal.classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+
+    closeModalBtn.addEventListener('click', closeProjectModal);
+    projectModal.addEventListener('click', (e) => {
+      if (e.target === projectModal) closeProjectModal();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !projectModal.classList.contains('hidden')) {
+        closeProjectModal();
+      }
+    });
+
+    // Expand / Collapse Experience Details
+    const toggleExpBtn = document.getElementById('toggle-exp-btn');
+    const expList = document.getElementById('exp-list');
+    toggleExpBtn.addEventListener('click', () => {
+      const hidden = expList.classList.toggle('hidden');
+      toggleExpBtn.setAttribute('aria-expanded', String(!hidden));
+      toggleExpBtn.textContent = hidden ? 'Expand' : 'Collapse';
+    });
+
+    // One-Click Copy Email
+    let toastTimer;
+    function copyEmail() {
+      const email = 'jaiharini004@gmail.com';
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(email).catch(() => {});
+      } else {
+        const ta = document.createElement('textarea');
+        ta.value = email;
+        ta.style.position = 'fixed';
+        ta.style.left = '-9999px';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+      }
+
+      const hint = document.getElementById('copy-hint');
+      const toast = document.getElementById('copy-toast');
+      hint.textContent = 'Copied to clipboard';
+      toast.classList.remove('hidden');
+      toast.classList.add('flex');
+
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        hint.textContent = 'Click to copy';
+        toast.classList.add('hidden');
+        toast.classList.remove('flex');
+      }, 2400);
+    }
+
+    // Active Section Navigation Highlighting on Scroll
+    const navLinks = document.querySelectorAll('.nav-link');
+    const sections = ['home', 'about', 'experience', 'skills', 'projects', 'education', 'contact']
+      .map(id => document.getElementById(id))
+      .filter(Boolean);
+
+    window.addEventListener('scroll', () => {
+      const scrollPos = window.scrollY + 140;
+      let currentId = 'home';
+      for (const sec of sections) {
+        if (sec.offsetTop <= scrollPos) {
+          currentId = sec.id;
+        }
+      }
+      navLinks.forEach(link => {
+        link.classList.toggle('active', link.dataset.nav === currentId);
+      });
+    }, { passive: true });
+
+    // Mobile Menu Toggle
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    mobileMenuBtn.addEventListener('click', () => {
+      const hidden = mobileMenu.classList.toggle('hidden');
+      mobileMenuBtn.setAttribute('aria-expanded', String(!hidden));
+    });
+    document.querySelectorAll('.mobile-nav-link').forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+        mobileMenuBtn.setAttribute('aria-expanded', 'false');
+      });
+    });
+
+    // One-Click Direct PDF Resume Download
+    const RESUME_PDF_BASE64 = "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";
+    function downloadResume() {
+      const byteChars = atob(RESUME_PDF_BASE64);
+      const byteNumbers = new Array(byteChars.length);
+      for (let i = 0; i < byteChars.length; i++) {
+        byteNumbers[i] = byteChars.charCodeAt(i);
+      }
+      const byteArray = new Uint8Array(byteNumbers);
+      const blob = new Blob([byteArray], { type: 'application/pdf' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = 'Jai_Harini_K_S_Resume.pdf';
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    // Initial Render
+    renderSkills();
+    renderProjects();
+  </script>
+</body>
+</html>
